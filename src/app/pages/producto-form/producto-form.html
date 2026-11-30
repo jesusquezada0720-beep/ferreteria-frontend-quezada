@@ -1,0 +1,134 @@
+<!-- Contenedor de la pantalla del formulario. -->
+<main class="pagina-formulario">
+
+  <!-- Título que cambia según si registramos o editamos. -->
+  <header class="encabezado-formulario">
+    <div>
+      <p class="subtitulo">FERRETERÍA EL MAESTRO</p>
+
+      <!-- Muestra el título adecuado según el modo del formulario. -->
+      <h1>{{ idProducto === null ? 'Registrar producto' : 'Editar producto' }}</h1>
+
+      <p class="descripcion">
+        Completa los datos del producto.
+      </p>
+    </div>
+
+    <!-- Enlace para volver al catálogo sin guardar. -->
+    <a class="enlace-volver" routerLink="/">Volver al catálogo</a>
+  </header>
+
+  <!-- Muestra los mensajes de error que llegan del backend o del componente. -->
+  @if (mensaje) {
+  <p class="mensaje-error" role="alert">{{ mensaje }}</p>
+  }
+
+  <!-- Al enviar el formulario, ejecuta guardar(). -->
+  <form #formulario="ngForm" (ngSubmit)="guardar()">
+
+    <!-- Campo para elegir una categoría activa. -->
+    <div class="campo">
+      <label for="categoriaId">Categoría</label>
+
+      <select
+        id="categoriaId"
+        name="categoriaId"
+        [(ngModel)]="producto.categoriaId"
+        required
+      >
+        <!-- Valor inicial: obliga a elegir una categoría. -->
+        <option [ngValue]="0" disabled>Selecciona una categoría</option>
+
+        <!-- Crea una opción por cada categoría activa del backend. -->
+        @for (categoria of categorias; track categoria.id) {
+        <option [ngValue]="categoria.id">{{ categoria.nombre }}</option>
+        }
+      </select>
+    </div>
+
+    <!-- Campo para el código único del producto. -->
+    <div class="campo">
+      <label for="codigo">Código</label>
+      <input
+        id="codigo"
+        name="codigo"
+        type="text"
+        [(ngModel)]="producto.codigo"
+        maxlength="15"
+        required
+      />
+    </div>
+
+    <!-- Campo para el nombre del producto. -->
+    <div class="campo">
+      <label for="nombre">Nombre del producto</label>
+      <input
+        id="nombre"
+        name="nombre"
+        type="text"
+        [(ngModel)]="producto.nombre"
+        maxlength="100"
+        required
+      />
+    </div>
+
+    <!-- Campo para elegir la unidad de venta. -->
+    <div class="campo">
+      <label for="unidad">Unidad</label>
+      <select
+        id="unidad"
+        name="unidad"
+        [(ngModel)]="producto.unidad"
+        required
+      >
+        <option value="BOLSA">BOLSA</option>
+        <option value="KILO">KILO</option>
+        <option value="UNIDAD">UNIDAD</option>
+        <option value="GALON">GALON</option>
+      </select>
+    </div>
+
+    <!-- Campo para el precio; no permite valores menores que 0.01. -->
+    <div class="campo">
+      <label for="precio">Precio</label>
+      <input
+        id="precio"
+        name="precio"
+        type="number"
+        [(ngModel)]="producto.precio"
+        min="0.01"
+        step="0.01"
+        required
+      />
+    </div>
+
+    <!-- Campo para el stock; no permite cantidades negativas. -->
+    <div class="campo">
+      <label for="stock">Stock</label>
+      <input
+        id="stock"
+        name="stock"
+        type="number"
+        [(ngModel)]="producto.stock"
+        min="0"
+        step="1"
+        required
+      />
+    </div>
+
+    <!-- Acciones del formulario. -->
+    <div class="acciones">
+      <!-- Este es el botón Registrar o Guardar cambios. -->
+      <button
+        class="boton-guardar"
+        type="submit"
+        [disabled]="formulario.invalid || guardando"
+      >
+        {{ guardando ? 'Guardando...' : (idProducto === null ? 'Registrar' : 'Guardar cambios') }}
+      </button>
+
+      <!-- Cancela y vuelve al catálogo. -->
+      <a class="boton-cancelar" routerLink="/">Cancelar</a>
+    </div>
+  </form>
+</main>
