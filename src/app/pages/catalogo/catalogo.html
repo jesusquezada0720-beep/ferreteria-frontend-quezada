@@ -1,0 +1,121 @@
+<!-- Esta página contiene el catálogo completo. -->
+<main class="pagina-catalogo">
+
+  <!-- Encabezado: presenta la página y lleva al formulario de registro. -->
+  <header class="encabezado">
+    <div>
+      <!-- Texto pequeño que identifica el negocio. -->
+      <p class="subtitulo">FERRETERÍA EL MAESTRO</p>
+
+      <!-- Título principal de la pantalla. -->
+      <h1>Catálogo de productos</h1>
+
+      <!-- Descripción breve de lo que se muestra. -->
+      <p class="descripcion">Consulta productos, categorías y existencias.</p>
+    </div>
+
+    <!-- Este botón abre el formulario para registrar un producto. -->
+    <a class="boton boton-principal" routerLink="/productos/nuevo">
+      Registrar producto
+    </a>
+  </header>
+
+  <!-- Barra con el filtro de categoría y el acceso a stock bajo. -->
+  <section class="filtros" aria-label="Filtros de productos">
+
+    <!-- Selector que permite elegir una categoría. -->
+    <div class="campo-filtro">
+      <label for="categoria">Filtrar por categoría</label>
+
+      <select id="categoria" (change)="filtrarCategoria($event)">
+        <!-- Si se deja esta opción, se muestran todos los productos. -->
+        <option value="">Todas las categorías</option>
+
+        <!-- Angular crea una opción por cada categoría recibida del backend. -->
+        @for (categoria of categorias; track categoria.id) {
+        <option [value]="categoria.id">
+          {{ categoria.nombre }}
+        </option>
+        }
+      </select>
+    </div>
+
+    <!-- Este botón pide al backend los productos con stock menor que 10. -->
+    <button
+      class="boton boton-secundario"
+      type="button"
+      (click)="cargarStockBajo()"
+    >
+      Ver stock bajo (menos de {{ minimo }})
+    </button>
+  </section>
+
+  <!-- Este aviso aparece si falla una llamada al backend. -->
+  @if (error) {
+  <p class="mensaje-error" role="alert">
+    {{ error }}
+  </p>
+  }
+
+  <!-- Contenedor de la tabla de productos. -->
+  <section class="tabla-contenedor" aria-label="Lista de productos">
+    <table>
+      <!-- Los encabezados describen los datos de cada columna. -->
+      <thead>
+      <tr>
+        <th>Código</th>
+        <th>Producto</th>
+        <th>Categoría</th>
+        <th>Unidad</th>
+        <th>Precio</th>
+        <th>Stock</th>
+        <th>Estado</th>
+        <th>Acción</th>
+      </tr>
+      </thead>
+
+      <tbody>
+      <!-- Angular crea una fila por cada producto recibido del backend. -->
+      @for (producto of productos; track producto.id) {
+      <tr>
+        <td>{{ producto.codigo }}</td>
+        <td>{{ producto.nombre }}</td>
+        <td>{{ producto.categoriaNombre }}</td>
+        <td>{{ producto.unidad }}</td>
+        <td>S/ {{ producto.precio }}</td>
+        <td>{{ producto.stock }}</td>
+
+        <!-- Muestra si el producto está activo o inactivo. -->
+        <td>
+              <span
+                class="estado"
+                [class.estado-inactivo]="!producto.activo"
+              >
+                {{ producto.activo ? 'Activo' : 'Inactivo' }}
+              </span>
+        </td>
+
+        <!-- Este enlace llevará al formulario para editar el producto. -->
+        <td>
+          <a
+            class="enlace-editar"
+            [routerLink]="['/productos', producto.id, 'editar']"
+          >
+            Editar
+          </a>
+        </td>
+      </tr>
+      }
+
+      <!-- Este mensaje aparece cuando el backend no devuelve productos. -->
+      @if (productos.length === 0 && !error) {
+      <tr>
+        <td class="sin-productos" colspan="8">
+          No hay productos para mostrar.
+        </td>
+      </tr>
+      }
+      </tbody>
+    </table>
+  </section>
+</main>

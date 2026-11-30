@@ -1,0 +1,208 @@
+/* Define el color y la fuente de esta pantalla. */
+:host {
+  display: block;
+  min-height: 100vh;
+  color: #243247;
+  background: #f4f6f8;
+  font-family: Arial, sans-serif;
+}
+
+/* Limita el ancho del catálogo y deja espacio alrededor. */
+.pagina-catalogo {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  padding: 36px 24px;
+}
+
+/* Coloca el título y el botón de registro en la misma fila. */
+.encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+/* Da estilo al nombre pequeño de la ferretería. */
+.subtitulo {
+  margin: 0 0 8px;
+  color: #16805d;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+/* Da estilo al título principal. */
+h1 {
+  margin: 0;
+  color: #172b4d;
+  font-size: 32px;
+}
+
+/* Separa el texto descriptivo del título. */
+.descripcion {
+  margin: 8px 0 0;
+  color: #64748b;
+}
+
+/* Alinea el selector de categoría y el botón de stock bajo. */
+.filtros {
+  display: flex;
+  align-items: end;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding: 18px;
+  border: 1px solid #e1e7ee;
+  border-radius: 12px;
+  background: white;
+}
+
+/* Organiza verticalmente el nombre del filtro y el selector. */
+.campo-filtro {
+  display: grid;
+  gap: 8px;
+}
+
+/* Hace legible la etiqueta del selector. */
+.campo-filtro label {
+  color: #334155;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* Da tamaño y forma al selector de categorías. */
+.campo-filtro select {
+  min-width: 240px;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: white;
+  color: #243247;
+  font: inherit;
+}
+
+/* Estilos compartidos por los botones y enlaces con apariencia de botón. */
+.boton {
+  display: inline-block;
+  padding: 11px 16px;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Botón verde para registrar un producto. */
+.boton-principal {
+  background: #16805d;
+  color: white;
+}
+
+/* Oscurece el botón de registro cuando el cursor está encima. */
+.boton-principal:hover {
+  background: #116749;
+}
+
+/* Botón claro para consultar productos con poco stock. */
+.boton-secundario {
+  border: 1px solid #b8c6d6;
+  background: #f8fafc;
+  color: #243247;
+}
+
+/* Destaca el botón secundario al pasar el cursor. */
+.boton-secundario:hover {
+  background: #eaf0f6;
+}
+
+/* Muestra los errores del backend en un recuadro rojo. */
+.mensaje-error {
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background: #fef2f2;
+  color: #b42318;
+}
+
+/* Permite desplazar la tabla horizontalmente en pantallas pequeñas. */
+.tabla-contenedor {
+  overflow-x: auto;
+  border: 1px solid #e1e7ee;
+  border-radius: 12px;
+  background: white;
+}
+
+/* Hace que la tabla use todo el ancho disponible. */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+/* Da estilo a los encabezados de la tabla. */
+th {
+  padding: 14px 16px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 13px;
+}
+
+/* Separa visualmente cada fila de producto. */
+td {
+  padding: 14px 16px;
+  border-top: 1px solid #e8edf2;
+}
+
+/* Distingue el estado activo del producto. */
+.estado {
+  color: #16805d;
+  font-weight: bold;
+}
+
+/* Distingue el estado inactivo del producto. */
+.estado-inactivo {
+  color: #b42318;
+}
+
+/* Da estilo al enlace para editar un producto. */
+.enlace-editar {
+  color: #1769aa;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+/* Subraya el enlace de edición cuando el cursor está encima. */
+.enlace-editar:hover {
+  text-decoration: underline;
+}
+
+/* Centra el mensaje cuando la lista está vacía. */
+.sin-productos {
+  padding: 28px;
+  color: #64748b;
+  text-align: center;
+}
+
+/* En pantallas angostas, apila título, filtros y botones. */
+@media (max-width: 700px) {
+  .pagina-catalogo {
+    padding: 24px 16px;
+  }
+
+  .encabezado,
+  .filtros {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  h1 {
+    font-size: 26px;
+  }
+
+  .campo-filtro select {
+    min-width: 0;
+    width: 100%;
+  }
+}

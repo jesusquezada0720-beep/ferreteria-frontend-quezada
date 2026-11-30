@@ -1,0 +1,17 @@
+<!-- Barra superior que aparece en todas las pantallas. -->
+<header class="barra-superior">
+  <!-- Al pulsar el nombre se vuelve al catálogo. -->
+  <a class="marca" routerLink="/">Ferretería El Maestro</a>
+
+  <!-- Enlaces principales de navegación. -->
+  <nav aria-label="Menú principal">
+    <!-- Abre la pantalla del catálogo. -->
+    <a routerLink="/">Catálogo</a>
+
+    <!-- Abre el formulario para registrar un producto. -->
+    <a routerLink="/productos/nuevo">Registrar producto</a>
+  </nav>
+</header>
+
+<!-- Angular muestra aquí la página asociada a la ruta actual. -->
+<router-outlet />
